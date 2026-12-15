@@ -101,7 +101,7 @@ const CONFIG = {
     displayAvatarRing: true,
     themes: ['dark', 'night', 'synthwave', 'dracula', 'business', 'black', 'lofi'],
   },
-  footer: `Built with <a class="text-primary" href="https://github.com/arifszn/gitprofile" target="_blank" rel="noreferrer">GitProfile</a> · Designed and maintained by Syed Tayyab`,
+  footer: '',
   enablePWA: false,
 };
 export default CONFIG;
