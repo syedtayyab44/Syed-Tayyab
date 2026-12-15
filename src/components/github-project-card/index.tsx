@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { AiOutlineFork, AiOutlineStar, AiOutlineGithub } from 'react-icons/ai';
+import { AiOutlineGithub, AiOutlineEye } from 'react-icons/ai';
 import { MdInsertLink } from 'react-icons/md';
 import { ga, getLanguageColor, skeleton } from '../../utils';
 import { GithubProject } from '../../interfaces/github-project';
@@ -48,20 +48,9 @@ const GithubProjectCard = ({
                 {skeleton({ widthCls: 'w-full', heightCls: 'h-4' })}
               </div>
             </div>
-            <div className="flex justify-between">
-              <div className="flex grow">
-                <span className="mr-3 flex items-center">
-                  {skeleton({ widthCls: 'w-12', heightCls: 'h-4' })}
-                </span>
-                <span className="flex items-center">
-                  {skeleton({ widthCls: 'w-12', heightCls: 'h-4' })}
-                </span>
-              </div>
-              <div>
-                <span className="flex items-center">
-                  {skeleton({ widthCls: 'w-12', heightCls: 'h-4' })}
-                </span>
-              </div>
+            <div className="flex justify-between items-center">
+              {skeleton({ widthCls: 'w-24', heightCls: 'h-5' })}
+              {skeleton({ widthCls: 'w-16', heightCls: 'h-4' })}
             </div>
           </div>
         </div>,
@@ -74,12 +63,12 @@ const GithubProjectCard = ({
   const renderProjects = () => {
     return githubProjects.map((item, index) => (
       <a
-        className="card shadow-md card-sm bg-base-100 cursor-pointer"
+        className="card shadow-md card-sm bg-base-100 cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
         href={item.html_url}
         key={index}
-        onClick={(e) => {
-          e.preventDefault();
-
+        target="_blank"
+        rel="noreferrer"
+        onClick={() => {
           try {
             if (googleAnalyticsId) {
               ga.event('Click project', { project: item.name });
@@ -87,42 +76,32 @@ const GithubProjectCard = ({
           } catch (error) {
             console.error(error);
           }
-
-          window?.open(item.html_url, '_blank');
         }}
       >
         <div className="flex justify-between flex-col p-8 h-full w-full">
           <div>
             <div className="flex items-center truncate">
-              <div className="card-title text-lg tracking-wide flex text-base-content opacity-60">
+              <div className="card-title text-lg tracking-wide flex text-base-content opacity-80">
                 <MdInsertLink className="my-auto" />
                 <span>{item.name}</span>
               </div>
             </div>
             <p className="mb-5 mt-1 text-base-content text-sm">
-              {item.description}
+              {item.description || 'Explore this project and its source code.'}
             </p>
           </div>
-          <div className="flex justify-between text-sm text-base-content truncate">
-            <div className="flex grow opacity-60">
-              <span className="mr-3 flex items-center">
-                <AiOutlineStar className="mr-0.5" />
-                <span>{item.stargazers_count}</span>
-              </span>
-              <span className="flex items-center">
-                <AiOutlineFork className="mr-0.5" />
-                <span>{item.forks_count}</span>
-              </span>
-            </div>
-            <div>
-              <span className="flex items-center">
-                <div
-                  className="w-3 h-3 rounded-full mr-1 opacity-60"
-                  style={{ backgroundColor: getLanguageColor(item.language) }}
-                />
-                <span>{item.language}</span>
-              </span>
-            </div>
+          <div className="flex justify-between items-center text-sm text-base-content">
+            <span className="inline-flex items-center gap-2 rounded-lg bg-primary/10 px-3 py-2 font-semibold text-primary">
+              <AiOutlineEye className="text-base" />
+              View Project
+            </span>
+            <span className="flex items-center text-base-content/60 truncate">
+              <span
+                className="w-3 h-3 rounded-full mr-1 opacity-70"
+                style={{ backgroundColor: getLanguageColor(item.language) }}
+              />
+              <span>{item.language || 'Project'}</span>
+            </span>
           </div>
         </div>
       </a>
@@ -134,7 +113,6 @@ const GithubProjectCard = ({
       <div className="col-span-1 lg:col-span-2">
         <div className="card bg-base-200 shadow-xl border border-base-300">
           <div className="card-body p-8">
-            {/* Enhanced Header Section */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
               <div className="flex items-center space-x-3">
                 {loading ? (
@@ -163,7 +141,6 @@ const GithubProjectCard = ({
               </div>
             </div>
 
-            {/* Projects Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {loading ? renderSkeleton() : renderProjects()}
             </div>
