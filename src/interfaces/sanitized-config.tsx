@@ -125,9 +125,9 @@ export interface SanitizedThemeConfig {
   themes: Array<string>;
 }
 
-export interface SanitizedConfig {
+export interface SanitizedWorkingProject {\n  name: string;\n  description: string;\n  status: string;\n  stack?: string;\n}\n\nexport interface SanitizedConfig {
   github: SanitizedGithub;
-  projects: SanitizedProjects;
+  projects: SanitizedProjects;\n  workingOn: SanitizedWorkingProject[];
   seo: SanitizedSEO;
   social: SanitizedSocial;
   resume: SanitizedResume;
