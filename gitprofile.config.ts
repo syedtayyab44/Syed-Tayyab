@@ -1,7 +1,7 @@
 // Personalized GitProfile configuration for Syed Tayyab.
 const CONFIG = {
   github: { username: 'syedtayyab44' },
-  base: '/',
+  base: '/',\n  workingOn: [\n    {\n      name: 'NEXUS-AI',\n      description: 'Developing a desktop-first AI assistant with a Dioxus interface, hybrid AI workflows, and local-first data handling.',\n      status: 'In Development',\n      stack: 'Dioxus · Rust · Ollama',\n    },\n    {\n      name: 'Kevin AI Office',\n      description: 'Building a multi-agent workspace concept with an admin dashboard and student management workflows.',\n      status: 'Prototype',\n      stack: 'AI Agents · Dashboard · Automation',\n    },\n    {\n      name: 'Kevin AI Terminal',\n      description: 'Exploring an AI productivity workspace with local API connections, browser extension support, and Telegram alerts.',\n      status: 'In Development',\n      stack: 'AI · APIs · Browser Extension',\n    },\n  ],
   projects: {
     github: {
       display: true,
