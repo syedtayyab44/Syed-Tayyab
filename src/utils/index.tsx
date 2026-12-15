@@ -32,7 +32,7 @@ export const getSanitizedConfig = (
       github: {
         username: config.github.username,
       },
-      projects: {
+      workingOn: config?.workingOn || [],\n      projects: {
         github: {
           display: config?.projects?.github?.display ?? true,
           header: config?.projects?.github?.header || 'Github Projects',
