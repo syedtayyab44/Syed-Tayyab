@@ -1,6 +1,6 @@
 # Syed Tayyab — Developer Portfolio
 
-Personal portfolio built with Next.js, React, Tailwind CSS v4 and Framer Motion, adapted from the [PraisesPJMT/praises](https://github.com/PraisesPJMT/praises) portfolio template.
+Personal portfolio built with Next.js, React, Tailwind CSS v4, adapted from the [PraisesPJMT/praises](https://github.com/PraisesPJMT/praises) portfolio template.
 
 ## Run locally
 
