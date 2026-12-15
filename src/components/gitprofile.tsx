@@ -26,7 +26,7 @@ import GithubProjectCard from './github-project-card';
 import ExternalProjectCard from './external-project-card';
 import BlogCard from './blog-card';
 import Footer from './footer';
-import PublicationCard from './publication-card';
+import PublicationCard from './publication-card';\nimport WorkingOnCard from './working-on-card';
 
 /**
  * Formats the GitHub rate limit reset time for display.
@@ -286,7 +286,7 @@ const GitProfileContent = ({
                       googleAnalyticsId={sanitizedConfig.googleAnalytics.id}
                     />
                   )}
-                  {sanitizedConfig.publications.length !== 0 && (
+                  {sanitizedConfig.workingOn.length !== 0 && (\n                    <WorkingOnCard loading={loading} projects={sanitizedConfig.workingOn} />\n                  )}\n                  {sanitizedConfig.publications.length !== 0 && (
                     <PublicationCard
                       loading={loading}
                       publications={sanitizedConfig.publications}
