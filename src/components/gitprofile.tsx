@@ -175,7 +175,19 @@ const GitProfileContent = ({
         return;
       }
 
-      setGithubProjects(await getGithubProjects(data.public_repos));
+      const projects = await getGithubProjects(data.public_repos);
+      const pinnedProjects = sanitizedConfig.projects.github.pinned.map((name) =>
+        name.toLowerCase(),
+      );
+      projects.sort((a, b) => {
+        const aIndex = pinnedProjects.indexOf(a.name.toLowerCase());
+        const bIndex = pinnedProjects.indexOf(b.name.toLowerCase());
+        if (aIndex === -1 && bIndex === -1) return 0;
+        if (aIndex === -1) return 1;
+        if (bIndex === -1) return -1;
+        return aIndex - bIndex;
+      });
+      setGithubProjects(projects);
     } catch (error) {
       handleError(error as AxiosError | Error);
     } finally {
