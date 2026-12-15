@@ -36,6 +36,7 @@ export const getSanitizedConfig = (
         github: {
           display: config?.projects?.github?.display ?? true,
           header: config?.projects?.github?.header || 'Github Projects',
+          pinned: config?.projects?.github?.pinned || [],
           mode: config?.projects?.github?.mode || 'automatic',
           automatic: {
             sortBy: config?.projects?.github?.automatic?.sortBy || 'stars',
