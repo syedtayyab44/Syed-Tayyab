@@ -6,6 +6,7 @@ const CONFIG = {
     github: {
       display: true,
       header: 'GitHub Projects',
+      pinned: ['bubble-pop-game'],
       mode: 'automatic',
       automatic: {
         sortBy: 'updated',
