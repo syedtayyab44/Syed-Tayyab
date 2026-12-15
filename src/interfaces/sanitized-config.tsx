@@ -5,6 +5,7 @@ export interface SanitizedGithub {
 export interface SanitizedGitHubProjects {
   display: boolean;
   header: string;
+  pinned: Array<string>;
   mode: string;
   automatic: {
     sortBy: string;
