@@ -5,9 +5,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { auditPortfolio } from '../bots/qaReporter.mjs';
 import { buildContent, allowedProjectUrls, conceptProjects } from '../bots/builder.mjs';
+import { integrate } from '../bots/integrator.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=(file)=>fs.readFileSync(path.join(root,file),'utf8');
+// Make the test suite independent of a previously generated site directory.
+integrate(buildContent(),root);
 
 test('BuilderBot supplies the expected honest profile contract',()=>{
   const content=buildContent();
