@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://syed-tayyab.local/schemas/botOutput.schema.json",
+  "title": "Portfolio pipeline bot output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion","botId","mode","status","timestamp","artifacts","honestyChecks","qaResults","notes"],
+  "properties": {
+    "schemaVersion": {"const":"1.0.0"},
+    "botId": {"enum":["BuilderBot","IntegratorBot","QaReporterBot"]},
+    "mode": {"enum":["simulation","llm-api"]},
+    "status": {"enum":["PASS","PASS_WITH_CAVEATS","FAIL"]},
+    "timestamp": {"type":"string","format":"date-time"},
+    "artifacts": {"type":"array","items":{"type":"string"}},
+    "honestyChecks": {
+      "type":"object","additionalProperties":false,
+      "required":["verifiedProjectLinksCount","unlinkedConceptChipsCount","faMarkedIncomplete","noFakeMetrics","exactAllowlistOnly"],
+      "properties":{"verifiedProjectLinksCount":{"const":3},"unlinkedConceptChipsCount":{"const":11},"faMarkedIncomplete":{"const":true},"noFakeMetrics":{"const":true},"exactAllowlistOnly":{"const":true}}
+    },
+    "qaResults":{"type":"array","items":{"type":"object","required":["id","status","evidence"],"properties":{"id":{"type":"string"},"status":{"enum":["PASS","WARN","FAIL"]},"evidence":{"type":"string"}},"additionalProperties":false}},
+    "notes":{"type":"array","items":{"type":"string"}}
+  }
+}
