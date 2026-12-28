@@ -9,8 +9,8 @@ The orchestrator coordinates the stages. The bots are local JavaScript modules w
 ## Quick start
 
 ```bash
-npm test       # run the automated test suite
-npm run build  # run the pipeline and create the Vercel-ready dist/ directory
+npm test       # generate the site and run the automated test suite
+npm run build  # run all pipeline stages and create Vercel-ready dist/
 npm run qa     # audit the existing generated site without rebuilding it
 npm run serve  # preview at http://localhost:4173
 ```
